@@ -10,14 +10,6 @@ import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 
 const queryClient = new QueryClient();
 
-const projects = [
-  { name: 'מנטה', type: 'מסעדה שכונתית · תל אביב', number: '01', style: 'screen-olive', title: 'אוכל טוב, בלי רעש מסביב.', detail: 'מיתוג דיגיטלי שמרגיש כמו שולחן שכבר מחכה לכם.' },
-  { name: 'אורן חשמל', type: 'חשמלאי מוסמך · אזור השרון', number: '02', style: 'screen-coral', title: 'כשצריך חשמלאי, צריך מישהו שאפשר לסמוך עליו.', detail: 'עמוד שירות ישיר, אנושי, שמתחיל בשיחה.' },
-  { name: 'מקום טוב', type: 'נדל״ן למגורים · ירושלים', number: '03', style: 'screen-sand', title: 'בית הוא לא מטרים רבועים.', detail: 'חוויה שקטה ומדויקת למי שמחפש את הדבר הבא.' },
-  { name: 'סטודיו 45', type: 'אימון אישי · רמת גן', number: '04', style: 'screen-lilac', title: 'הגוף יודע. צריך רק להתחיל.', detail: 'נוכחות עם אנרגיה, בלי לצעוק.' },
-  { name: 'נעמה שלו', type: 'ייעוץ ארגוני · הרצליה', number: '05', style: 'screen-blue', title: 'בהירות היא יתרון תחרותי.', detail: 'אתר שמתרגם ניסיון רב לבחירה פשוטה.' },
-];
-
 const faqs = [
   { question: 'למי דף נחיתה מתאים?', answer: 'לעסק עם שירות אחד ברור, השקה, קמפיין או רצון להפסיק לשלוח אנשים לעמוד שלא עושה את העבודה. לא צריך להיות עסק גדול כדי להיראות כמו אחד.' },
   { question: 'כמה זמן לוקח התהליך?', answer: 'בדרך כלל שלושה עד חמישה שבועות מרגע שיש לנו את כל החומרים. אנחנו עובדים בקצב מדויק, עם נקודות אישור ברורות לאורך הדרך.' },
@@ -46,7 +38,6 @@ function Header() {
       <div className="container-wide header-inner">
         <Brand />
         <nav className={`nav-links ${menuOpen ? 'open' : ''}`} aria-label="ניווט ראשי">
-          <a className="nav-link" href="#work" onClick={() => setMenuOpen(false)} data-testid="link-nav-work">עבודות</a>
           <a className="nav-link" href="#process" onClick={() => setMenuOpen(false)} data-testid="link-nav-process">איך זה עובד</a>
           <a className="nav-link" href="#services" onClick={() => setMenuOpen(false)} data-testid="link-nav-services">מה אנחנו עושים</a>
           <a className="nav-link" href="#faq" onClick={() => setMenuOpen(false)} data-testid="link-nav-faq">שאלות</a>
@@ -72,38 +63,6 @@ function BrowserChrome({ children }: { children: ReactNode }) {
   );
 }
 
-function ProjectScreen({ project }: { project: typeof projects[number] }) {
-  return (
-    <BrowserChrome>
-      <div className={`project-screen ${project.style}`}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 9, opacity: .7 }}>
-          <strong style={{ letterSpacing: '.12em' }}>{project.name}</strong><span>אודות　שירותים　צור קשר</span>
-        </div>
-        <div className="screen-line" style={{ marginTop: 14 }} />
-        <div className="screen-big">{project.title}</div>
-        <div style={{ fontSize: 10, maxWidth: 180, opacity: .7 }}>{project.detail}</div>
-        {project.style === 'screen-olive' && <div className="olive-shape" />}
-        {project.style === 'screen-coral' && <div className="coral-scribble" />}
-        {project.style === 'screen-sand' && <div className="building" />}
-        {project.style === 'screen-lilac' && <div className="fitness-ring" />}
-        {project.style === 'screen-blue' && <div className="blue-sun" />}
-      </div>
-    </BrowserChrome>
-  );
-}
-
-function ProjectCard({ project }: { project: typeof projects[number] }) {
-  return (
-    <article className="project" data-testid={`card-project-${project.number}`}>
-      <div className="project-visual"><ProjectScreen project={project} /></div>
-      <div className="project-meta">
-        <div><h3 className="project-name">{project.name}</h3><span className="project-type">{project.type}</span></div>
-        <span className="project-no">{project.number} / 05</span>
-      </div>
-    </article>
-  );
-}
-
 function Hero() {
   return (
     <>
@@ -115,7 +74,6 @@ function Hero() {
             <p className="hero-subtitle reveal reveal-delay-2">אתר שנראה טוב. עובד טוב. מביא לקוחות.<br />אנחנו עוזרים לעסקים טובים להפסיק להתנצל על איך שהם נראים אונליין.</p>
             <div className="hero-actions reveal reveal-delay-3">
               <button className="button-primary" onClick={() => scrollToSection('contact')} data-testid="button-hero-contact">בואו נבנה משהו טוב <ArrowLeft size={16} /></button>
-              <button className="button-quiet" onClick={() => scrollToSection('work')} data-testid="button-hero-work">ראו עבודות <ArrowUpLeft size={16} /></button>
             </div>
             <p className="hero-note reveal reveal-delay-3">בלי תבניות. בלי מילים גדולות. רק עבודה מדויקת.</p>
           </div>
@@ -157,20 +115,6 @@ function Manifesto() {
             <li>עיצוב שמרגיש כמו העסק שלך <span>03</span></li>
           </ul>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function Portfolio() {
-  return (
-    <section className="section" id="work">
-      <div className="container-wide">
-        <div className="portfolio-head">
-          <div><div className="eyebrow">עבודות נבחרות</div><h2 className="section-title">דברים שעשינו<br />באהבה.</h2></div>
-          <p className="section-intro">כל עסק מגיע עם אופי משלו. אנחנו לא מעצבים אותו מחדש — רק נותנים לו במה טובה יותר.</p>
-        </div>
-        <div className="portfolio-grid">{projects.map((project) => <ProjectCard key={project.number} project={project} />)}</div>
       </div>
     </section>
   );
@@ -298,7 +242,7 @@ function Footer() {
 }
 
 function Home() {
-  return <div className="site-shell" dir="rtl"><Header /><main><Hero /><Manifesto /><Portfolio /><Comparison /><Process /><Services /><FAQ /><Contact /></main><Footer /></div>;
+  return <div className="site-shell" dir="rtl"><Header /><main><Hero /><Manifesto /><Comparison /><Process /><Services /><FAQ /><Contact /></main><Footer /></div>;
 }
 
 function Router() {
