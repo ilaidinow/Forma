@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "FORMA Studio Website"
+description = "A premium Hebrew RTL website for FORMA, a boutique web design studio creating modern, conversion-focused landing pages and websites for small businesses."
+version = "1.0.0"
+id = "artifacts/forma-studio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22764
+
+[services.development]
+run = "pnpm --filter @workspace/forma-studio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/forma-studio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/forma-studio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22764"
+BASE_PATH = "/"
